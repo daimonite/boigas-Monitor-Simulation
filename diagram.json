@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "author": "Biogas Monitor Project 6",
+  "editor": "wokwi",
+  "parts": [
+
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 80,
+      "left": 80,
+      "attrs": {}
+    },
+
+    {
+      "type": "wokwi-ds18b20",
+      "id": "temp1",
+      "top": -60,
+      "left": 280,
+      "attrs": {
+        "temperature": "35.0",
+        "pullup": "true",
+        "label": "Temperature Sensor"
+      }
+    },
+
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": 280,
+      "left": 300,
+      "attrs": {
+        "label": "Pressure Sensor (MPX5010)",
+        "value": "0.5"
+      }
+    },
+
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -60,
+      "left": 0,
+      "attrs": {
+        "color": "green",
+        "label": "Status LED"
+      }
+    },
+
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -60,
+      "left": -80,
+      "attrs": {
+        "value": "220",
+        "label": "220 ohm"
+      }
+    }
+
+  ],
+
+  "connections": [
+
+    ["uno:5V",    "temp1:VCC", "red",    []],
+    ["uno:GND.1", "temp1:GND", "black",  []],
+    ["uno:4",     "temp1:DQ",  "green",  []],
+
+    ["uno:5V",    "pot1:VCC",  "red",    []],
+    ["uno:GND.2", "pot1:GND",  "black",  []],
+    ["uno:A0",    "pot1:SIG",  "yellow", []],
+
+    ["uno:13",    "r1:1",      "blue",   []],
+    ["r1:2",      "led1:A",    "blue",   []],
+    ["uno:GND.3", "led1:C",    "black",  []]
+
+  ]
+}
